@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balaclava → Sydney — Project Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="panel">
+    <div class="wrap">
+      <p class="eyebrow">Relocation Project · First-time landlord</p>
+      <h1>Balaclava <span class="arrow">&#8594;</span> Sydney</h1>
+      <p class="sub">Prep the apartment, let it through Tarryn, land in Sydney by October.</p>
+
+      <div class="telemetry">
+        <div class="tcell"><div class="num" id="t-pct">0<small>%</small></div><div class="lbl">Complete</div></div>
+        <div class="tcell"><div class="num" id="t-done">0<small id="t-total">/0</small></div><div class="lbl">Items done</div></div>
+        <div class="tcell crit"><div class="num" id="t-crit">0</div><div class="lbl">Critical path left</div></div>
+        <div class="tcell"><div class="num" id="t-days">0</div><div class="lbl">Days to move</div></div>
+      </div>
+
+      <div class="bar"><i id="bar"></i></div>
+
+      <div class="rail" id="rail">
+        <div class="rail-line"></div>
+        <div class="rail-done" id="rail-done"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Group by">
+        <button id="view-epic" class="on" role="tab" aria-selected="true">By epic</button>
+        <button id="view-month" role="tab" aria-selected="false">By month</button>
+      </div>
+      <div class="toggles">
+        <label class="chk"><input type="checkbox" id="f-crit"> Critical path only</label>
+        <label class="chk"><input type="checkbox" id="f-hide"> Hide done</label>
+        <button class="btn" id="copy">Copy as Markdown</button>
+        <button class="btn ghost" id="reset">Reset ticks</button>
+      </div>
+    </div>
+
+    <div id="board"></div>
+
+    <section class="team" id="team">
+      <h2>Team &amp; parties</h2>
+      <p class="team-sub">Who&#8217;s involved, and what&#8217;s still open to decide.</p>
+      <div class="team-grid" id="team-grid"></div>
+    </section>
+
+    <p class="footnote">
+      Ticks save in this browser (localStorage). Tax &amp; loan items are organising notes, not financial advice.<br>
+      Optional bathroom items aren&#8217;t a rental minimum standard &mdash; they&#8217;re preventive, since a leak in an apartment can reach the unit below.
+    </p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
